@@ -7,9 +7,9 @@
 
 **Conteúdo:**
 ```
-DB_URL=jdbc:postgresql://aws-1-sa-east-1.pooler.supabase.com:6543/postgres
-DB_USERNAME=postgres.wqdyunfchkonzpqngryh
-DB_PASSWORD=Touro-122422
+DB_URL=jdbc:postgresql://HOST:PORT/postgres?sslmode=require
+DB_USERNAME=USUARIO_DO_BANCO
+DB_PASSWORD=SUA_SENHA_DO_BANCO
 ```
 
 **Status:** ✅ Configurado corretamente
@@ -130,7 +130,7 @@ Você deve ver nos logs:
 ```
 ✅ Carregadas 3 variáveis do arquivo .env
 🔍 Testando conexão com o banco de dados...
-📍 URL: jdbc:postgresql://aws-1-sa-east-1.pooler.supabase.com:6543/postgres
+📍 URL: jdbc:postgresql://HOST:PORT/postgres?sslmode=require
 ✅ Conexão com o banco de dados estabelecida com sucesso!
 📊 Database: PostgreSQL
 🔢 Versão: [versão do PostgreSQL]

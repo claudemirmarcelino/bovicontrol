@@ -29,7 +29,7 @@ Get-Content .env
 
 Deve mostrar:
 ```
-DB_URL=jdbc:postgresql://db.wqdyunfchkonzpqngryh.supabase.co:5432/postgres?sslmode=require
+DB_URL=jdbc:postgresql://db.SEU_PROJECT_REF.supabase.co:5432/postgres?sslmode=require
 DB_USERNAME=postgres
 DB_PASSWORD=sua_senha
 ```

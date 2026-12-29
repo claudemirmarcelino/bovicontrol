@@ -40,8 +40,8 @@ Get-Content .env
 Deve mostrar:
 ```
 DB_URL=jdbc:postgresql://...
-DB_USERNAME=postgres.wqdyunfchkonzpqngryh
-DB_PASSWORD=Touro-122422
+DB_USERNAME=USUARIO_DO_BANCO
+DB_PASSWORD=SUA_SENHA_DO_BANCO
 ```
 
 ### 4. **Iniciar o Backend**

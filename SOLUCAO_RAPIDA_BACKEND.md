@@ -27,9 +27,9 @@ Start-Sleep -Seconds 3
 Get-Content .env
 
 # Deve mostrar:
-# DB_URL=jdbc:postgresql://aws-1-sa-east-1.pooler.supabase.com:6543/postgres
-# DB_USERNAME=postgres.wqdyunfchkonzpqngryh
-# DB_PASSWORD=Touro-122422
+# DB_URL=jdbc:postgresql://HOST:PORT/postgres?sslmode=require
+# DB_USERNAME=USUARIO_DO_BANCO
+# DB_PASSWORD=SUA_SENHA_DO_BANCO
 ```
 
 ### 3. Iniciar Backend e Observar Logs

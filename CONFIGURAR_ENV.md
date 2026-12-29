@@ -4,7 +4,7 @@
 
 Com base na string de conexão fornecida, suas credenciais são:
 
-- **Host**: `db.wqdyunfchkonzpqngryh.supabase.co`
+- **Host**: `db.SEU_PROJECT_REF.supabase.co`
 - **Porta**: `5432`
 - **Database**: `postgres`
 - **Usuário**: `postgres`
@@ -17,7 +17,7 @@ Com base na string de conexão fornecida, suas credenciais são:
 2. **Copie o conteúdo abaixo e cole no arquivo `.env`:**
 
 ```env
-DB_URL=jdbc:postgresql://db.wqdyunfchkonzpqngryh.supabase.co:5432/postgres?sslmode=require
+DB_URL=jdbc:postgresql://db.SEU_PROJECT_REF.supabase.co:5432/postgres?sslmode=require
 DB_USERNAME=postgres
 DB_PASSWORD=SUA_SENHA_AQUI
 ```
@@ -43,7 +43,7 @@ cd demo
 ```
 ✅ Carregadas 3 variáveis do arquivo .env
 🔍 Testando conexão com o banco de dados...
-📍 URL: jdbc:postgresql://db.wqdyunfchkonzpqngryh.supabase.co:5432/postgres?sslmode=require
+📍 URL: jdbc:postgresql://db.SEU_PROJECT_REF.supabase.co:5432/postgres?sslmode=require
 ✅ Conexão com o banco de dados estabelecida com sucesso!
 📊 Database: PostgreSQL
 🔢 Versão: [versão do PostgreSQL]
