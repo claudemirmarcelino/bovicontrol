@@ -94,4 +94,45 @@ class DemoApplicationTests {
         jdbc.update("update bovi_sessions set expires_at=? where token_hash=?",Timestamp.from(Instant.now().minusSeconds(60)),hash);
         assertEquals(401,request("GET","/auth/me",a2,null).statusCode());
     }
+
+    @Test void lotesEventosAndRelationships()throws Exception{
+        String username="l"+UUID.randomUUID().toString().substring(0,8),other="e"+UUID.randomUUID().toString().substring(0,8);
+        String a=token(request("POST","/auth/register",null,registration(username,PASS)));
+        String b=token(request("POST","/auth/register",null,registration(other,PASS)));
+        assertEquals(401,request("GET","/lotes",null,null).statusCode());
+        assertEquals(401,request("GET","/eventos",null,null).statusCode());
+        String lot="{\"nome\":\"Lote teste\",\"localizacao\":\"Pasto norte\",\"capacidade\":30}";
+        var lotResponse=request("POST","/lotes",a,lot);assertEquals(201,lotResponse.statusCode());long l=id(lotResponse);
+        assertEquals(409,request("POST","/lotes",a,lot).statusCode());
+        assertEquals(400,request("POST","/lotes",a,"{\"nome\":\"x\",\"capacidade\":-1}").statusCode());
+        assertEquals("[]",request("GET","/lotes",b,null).body());
+        assertEquals(404,request("GET","/lotes/"+l,b,null).statusCode());
+        assertEquals(404,request("PUT","/lotes/"+l,b,lot).statusCode());
+        String renamed="{\"nome\":\"Lote norte\",\"localizacao\":\"Pasto norte\",\"capacidade\":40}";
+        assertEquals(200,request("PUT","/lotes/"+l,a,renamed).statusCode());
+        String linked=animal("LOTE-001","300").substring(0,animal("LOTE-001","300").length()-1)+",\"loteId\":"+l+"}";
+        assertEquals(404,request("POST","/animais",b,linked).statusCode());
+        var ar=request("POST","/animais",a,linked);assertEquals(201,ar.statusCode());long ai=id(ar);
+        assertTrue(request("GET","/lotes/"+l,a,null).body().matches("(?s).*\"quantidadeAnimais\"\\s*:\\s*1.*"));
+        assertEquals(409,request("DELETE","/lotes/"+l,a,null).statusCode());
+        String event="{\"tipo\":\"Vacinação\",\"data\":\"2027-01-10\",\"descricao\":\"Dose planejada\",\"animalId\":"+ai+",\"loteId\":"+l+"}";
+        assertEquals(400,request("POST","/eventos",a,"{\"tipo\":\"Teste\",\"data\":\"2027-01-01\"}").statusCode());
+        assertEquals(404,request("POST","/eventos",b,event).statusCode());
+        var er=request("POST","/eventos",a,event);assertEquals(201,er.statusCode());long e=id(er);
+        assertTrue(er.body().contains("LOTE-001"));assertTrue(er.body().contains("Lote norte"));
+        assertTrue(request("GET","/eventos",a,null).body().contains("Vacinação"));
+        assertEquals("[]",request("GET","/eventos",b,null).body());
+        assertEquals(404,request("GET","/eventos/"+e,b,null).statusCode());
+        assertEquals(404,request("PUT","/eventos/"+e,b,event).statusCode());
+        assertEquals(404,request("DELETE","/eventos/"+e,b,null).statusCode());
+        assertEquals(409,request("DELETE","/animais/"+ai,a,null).statusCode());
+        assertEquals(200,request("PUT","/eventos/"+e,a,event.replace("Vacinação","Pesagem")).statusCode());
+        assertTrue(request("GET","/eventos/"+e,a,null).body().contains("Pesagem"));
+        assertEquals(204,request("DELETE","/eventos/"+e,a,null).statusCode());
+        assertEquals(204,request("DELETE","/animais/"+ai,a,null).statusCode());
+        assertTrue(request("GET","/lotes/"+l,a,null).body().matches("(?s).*\"quantidadeAnimais\"\\s*:\\s*0.*"));
+        assertEquals(204,request("DELETE","/lotes/"+l,a,null).statusCode());
+        assertEquals(404,request("GET","/lotes/"+l,a,null).statusCode());
+    }
+
 }

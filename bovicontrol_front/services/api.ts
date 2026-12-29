@@ -36,5 +36,10 @@ export async function apiRequest<T>(path: string, options: RequestInit = {}, tok
 }
 export type User = { id: number; username: string; email: string; nome: string };
 export type AuthResult = { token: string; expiresAt: string; user: User };
-export type Animal = { id:number; brinco:string; dataNascimento:string; especie:string; raca:string; peso:number|null; loteId:number|null; fotoBase64:string|null };
-export type AnimalInput = Omit<Animal,'id'>;
+export type Animal = { id:number; brinco:string; dataNascimento:string; especie:string; raca:string; peso:number|null; loteId:number|null; loteNome:string|null; fotoBase64:string|null };
+export type AnimalInput = Omit<Animal,'id'|'loteNome'>;
+
+export type Lote = {id:number;nome:string;localizacao:string|null;capacidade:number|null;quantidadeAnimais:number};
+export type LoteInput = Omit<Lote,'id'|'quantidadeAnimais'>;
+export type Evento = {id:number;tipo:string;data:string;descricao:string|null;animalId:number|null;animalBrinco:string|null;loteId:number|null;loteNome:string|null};
+export type EventoInput = Omit<Evento,'id'|'animalBrinco'|'loteNome'>;

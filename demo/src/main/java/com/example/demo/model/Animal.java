@@ -14,13 +14,13 @@ public class Animal {
     @Column(nullable=false,length=60) private String especie;
     @Column(nullable=false,length=60) private String raca;
     @Column(precision=9,scale=2) private BigDecimal peso;
-    @Column(name="lote_id") private Long loteId;
+    @ManyToOne(fetch=FetchType.LAZY) @JoinColumn(name="lote_id",foreignKey=@ForeignKey(name="fk_bovi_animal_lote")) private Lote lote;
     @Column(name="foto_base64",columnDefinition="TEXT") private String fotoBase64;
     protected Animal(){}
     public Animal(Long ownerId){this.ownerId=ownerId;}
-    public void update(String brinco,LocalDate dataNascimento,String especie,String raca,BigDecimal peso,Long loteId,String fotoBase64){
+    public void update(String brinco,LocalDate dataNascimento,String especie,String raca,BigDecimal peso,Lote lote,String fotoBase64){
         this.brinco=brinco;this.dataNascimento=dataNascimento;this.especie=especie;this.raca=raca;
-        this.peso=peso;this.loteId=loteId;this.fotoBase64=fotoBase64;
+        this.peso=peso;this.lote=lote;this.fotoBase64=fotoBase64;
     }
     public Long getId(){return id;}
     public String getBrinco(){return brinco;}
@@ -28,6 +28,7 @@ public class Animal {
     public String getEspecie(){return especie;}
     public String getRaca(){return raca;}
     public BigDecimal getPeso(){return peso;}
-    public Long getLoteId(){return loteId;}
+    public Long getLoteId(){return lote==null?null:lote.getId();}
+    public String getLoteNome(){return lote==null?null:lote.getNome();}
     public String getFotoBase64(){return fotoBase64;}
 }

@@ -4,20 +4,16 @@ import { Header } from '@/components/Header';
 import { AppText } from '@/components/AppText';
 import { AppInput } from '@/components/AppInput';
 import { AppButton } from '@/components/AppButton';
-const CameraView = lazy(() => import('@/components/CameraView').then(m => ({ default: m.CameraView })));
+import { SelectionField } from '@/components/SelectionField';
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Image } from 'expo-image';
 import { useAuth } from '@/contexts/AuthContext';
-import type { Animal, AnimalInput } from '@/services/api';
+import type { Animal, AnimalInput, Lote } from '@/services/api';
+import { isoDate, displayDate } from '@/services/dates';
+const CameraView = lazy(() => import('@/components/CameraView').then(m => ({ default: m.CameraView })));
 
-function isoDate(value:string):string|null{
-  const m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(value.trim());
-  if(!m)return null;
-  const iso=m[3]+'-'+m[2]+'-'+m[1],d=new Date(iso+'T00:00:00Z');
-  return !isNaN(d.valueOf())&&d.toISOString().slice(0,10)===iso?iso:null;
-}
 async function photoData(uri:string):Promise<string>{
   if(uri.startsWith('data:image/'))return uri;
   const response=await fetch(uri);
@@ -37,8 +33,8 @@ export default function CadastroAnimal(){
   const {request}=useAuth();
   const c=Colors[useColorScheme()??'light'];
   const [showCamera,setShowCamera]=useState(false);
-  const [loading,setLoading]=useState(editing);
-  const [ready,setReady]=useState(!editing);
+  const [loading,setLoading]=useState(true);
+  const [ready,setReady]=useState(false);
   const [saving,setSaving]=useState(false);
   const [error,setError]=useState('');
   const [brinco,setBrinco]=useState('');
@@ -47,19 +43,26 @@ export default function CadastroAnimal(){
   const [raca,setRaca]=useState('');
   const [peso,setPeso]=useState('');
   const [loteId,setLoteId]=useState('');
+  const [lotes,setLotes]=useState<Lote[]>([]);
   const [photoUri,setPhotoUri]=useState<string|null>(null);
   useEffect(()=>{
-    if(!editing){setReady(true);return;}
     const controller=new AbortController();
     setLoading(true);setReady(false);setError('');
-    request<Animal>('/animais/'+id,{signal:controller.signal}).then(a=>{
+    Promise.all([
+      request<Lote[]>('/lotes',{signal:controller.signal}),
+      id?request<Animal>('/animais/'+id,{signal:controller.signal}):Promise.resolve(null),
+    ]).then(([ls,a])=>{
       if(controller.signal.aborted)return;
-      setBrinco(a.brinco);setDataNascimento(a.dataNascimento.split('-').reverse().join('/'));
-      setEspecie(a.especie);setRaca(a.raca);setPeso(a.peso===null?'':String(a.peso));
-      setLoteId(a.loteId===null?'':String(a.loteId));setPhotoUri(a.fotoBase64);setReady(true);
+      setLotes(ls);
+      if(a){
+        setBrinco(a.brinco);setDataNascimento(displayDate(a.dataNascimento));
+        setEspecie(a.especie);setRaca(a.raca);setPeso(a.peso===null?'':String(a.peso));
+        setLoteId(a.loteId===null?'':String(a.loteId));setPhotoUri(a.fotoBase64);
+      }
+      setReady(true);
     }).catch(e=>{if(!controller.signal.aborted)setError(e.message);}).finally(()=>{if(!controller.signal.aborted)setLoading(false);});
     return ()=>controller.abort();
-  },[editing,id,request]);
+  },[id,request]);
   async function submit(){
     if(saving||!ready)return;
     if(!brinco.trim()||!especie.trim()||!raca.trim()){setError('Preencha todos os campos obrigatórios.');return;}
@@ -93,7 +96,7 @@ export default function CadastroAnimal(){
         <AppInput label="Espécie *" value={especie} onChangeText={setEspecie} placeholder="Ex: Bovino"/>
         <AppInput label="Raça *" value={raca} onChangeText={setRaca} placeholder="Ex: Nelore"/>
         <AppInput label="Peso (kg)" value={peso} onChangeText={setPeso} placeholder="Ex: 350,5" keyboardType="decimal-pad"/>
-        <AppInput label="ID de lote (opcional, provisório)" value={loteId} onChangeText={setLoteId} placeholder="Integração de lotes na próxima etapa" keyboardType="number-pad"/>
+        <SelectionField label="Lote (opcional)" choices={lotes.map(l=>({value:String(l.id),label:l.nome}))} value={loteId} onChange={setLoteId} noneLabel="Sem lote" disabled={saving}/>
         <AppButton label={saving?'Salvando...':editing?'Salvar alterações':'Cadastrar Animal'} onPress={submit} disabled={saving}/>
       </>}
       {!loading&&!ready&&<AppButton label="Voltar à lista" variant="secondary" onPress={()=>router.replace('/animais')}/>}

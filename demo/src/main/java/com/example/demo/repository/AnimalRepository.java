@@ -8,4 +8,6 @@ public interface AnimalRepository extends JpaRepository<Animal,Long> {
     Optional<Animal> findByIdAndOwnerId(Long id,Long ownerId);
     boolean existsByOwnerIdAndBrinco(Long ownerId,String brinco);
     boolean existsByOwnerIdAndBrincoAndIdNot(Long ownerId,String brinco,Long id);
+    long countByOwnerIdAndLote_Id(Long ownerId,Long loteId);
+    boolean existsByOwnerIdAndLote_Id(Long ownerId,Long loteId);
 }

@@ -42,6 +42,7 @@ export default function AnimaisScreen(){
         <AppText variant="body">Espécie: {animal.especie}</AppText>
         <AppText variant="body">Raça: {animal.raca}</AppText>
         <AppText variant="body">Nascimento: {animal.dataNascimento.split('-').reverse().join('/')}</AppText>
+        <AppText variant="body">Lote: {animal.loteNome||"Sem lote"}</AppText>
         {animal.peso!==null&&<AppText variant="body">Peso: {animal.peso} kg</AppText>}
         <View style={{gap:8,marginTop:12}}>
           <AppButton label="Editar" variant="secondary" onPress={()=>router.push({pathname:'/animais/cadastro',params:{id:String(animal.id)}})}/>

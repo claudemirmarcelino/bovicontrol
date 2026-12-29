@@ -19,6 +19,8 @@ function Routes(){
       <Stack.Screen name="(tabs)" />
       <Stack.Screen name="animais/index" />
       <Stack.Screen name="animais/cadastro" />
+      <Stack.Screen name="lotes/cadastro" />
+      <Stack.Screen name="eventos/cadastro" />
       <Stack.Screen name="modal" options={{presentation:'modal',title:'Modal'}} />
     </Stack.Protected>
   </Stack>;

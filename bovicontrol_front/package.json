@@ -43,9 +43,14 @@
   },
   "devDependencies": {
     "@types/react": "~19.1.0",
-    "typescript": "~5.9.2",
     "eslint": "^9.25.0",
-    "eslint-config-expo": "~10.0.0"
+    "eslint-config-expo": "~10.0.0",
+    "typescript": "~5.9.2"
   },
-  "private": true
+  "private": true,
+  "overrides": {
+    "cross-spawn": "7.1.2",
+    "shell-quote": "1.12.1",
+    "tar": "7.5.24"
+  }
 }
