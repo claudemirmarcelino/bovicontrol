@@ -35,6 +35,7 @@ export function AppInput({
         <Text style={{ marginBottom: 6, color: c.text, fontSize: 14, fontWeight: '500' }}>{label}</Text>
       ) : null}
       <TextInput
+        accessibilityLabel={label}
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}

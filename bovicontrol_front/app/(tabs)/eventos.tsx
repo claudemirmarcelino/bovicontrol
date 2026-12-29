@@ -11,7 +11,7 @@ import { useColorScheme } from '@/hooks/use-color-scheme';
 type EventoInfo = {
   id: string;
   tipo: string;
-  descricao: string;
+  descricao?: string;
   periodo?: string;
 };
 

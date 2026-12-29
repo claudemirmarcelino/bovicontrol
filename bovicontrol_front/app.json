@@ -44,7 +44,8 @@
         {
           "cameraPermission": "O aplicativo precisa de acesso à câmera para tirar fotos dos animais."
         }
-      ]
+      ],
+      "expo-secure-store"
     ],
     "experiments": {
       "typedRoutes": true,

@@ -32,7 +32,7 @@ export function AppButton({ label, onPress, variant = 'primary', style, disabled
   const textColor = variant === 'secondary' ? c.primary : c.onPrimary;
 
   return (
-    <TouchableOpacity disabled={disabled} style={[base, variants[variant], style]} onPress={onPress} activeOpacity={0.8}>
+    <TouchableOpacity accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled: !!disabled }} disabled={disabled} style={[base, variants[variant], style]} onPress={onPress} activeOpacity={0.8}>
       <Text style={{ color: textColor, fontSize: 16, fontWeight: '600' }}>{label}</Text>
     </TouchableOpacity>
   );
